@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>给我的诗雨宝贝的专属生日祝福</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 引入手写字体（可选：替换为本地手写字体文件） */
+        @font-face {
+            font-family: 'HandWriteFont';
+            src: url('font.ttf') format('truetype'); /* 手写字体文件，和HTML同文件夹 */
+        }
+
+        /* 全屏背景渐变，动态切换 */
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: linear-gradient(120deg, #ff9dcf, #b993d6, #8ca6db);
+            background-size: 200% 200%;
+            animation: bgGradient 15s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'HandWriteFont', "Microsoft YaHei", sans-serif;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        /* 背景渐变动画 */
+        @keyframes bgGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* 全屏光斑背景 */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: lightPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes lightPulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+
+        /* 标题文字样式 */
+        .birthday-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: titleFloat 3s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        /* 文字漂浮动画 */
+        @keyframes titleFloat {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        /* 倒计时/祝福语样式 */
+        .countdown {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .blessing {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            max-width: 80%;
+            z-index: 1;
+        }
+
+        /* 照片轮播容器 */
+        .photo-box {
+            width: 300px;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 5px solid #fff;
+            animation: photoScale 4s ease infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 照片缩放动画 */
+        @keyframes photoScale {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        #photo-slider {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide-item {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            flex: 0 0 100%;
+        }
+
+        #photo-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* 解锁回忆按钮 */
+        #unlock-btn {
+            margin-top: 1.5rem;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #fff;
+            color: #ff4d94;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        #unlock-btn:hover {
+            background: #ffd1dc;
+            color: #ff4d94;
+        }
+
+        /* 回忆容器 */
+        #memory-box {
+            margin-top: 2rem;
+            width: 80%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        #memory-box h3 {
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        #memory-box ul {
+            list-style: none;
+            line-height: 2;
+            font-size: 1.1rem;
+        }
+
+        /* 视频容器 */
+        .video-box {
+            margin-top: 2rem;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1;
+            display: none; /* 解锁回忆后显示 */
+        }
+
+        .video-box video {
+            width: 100%;
+            height: auto;
+        }
+
+        /* 底部备注 */
+        .footer {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            z-index: 1;
+            margin-bottom: 2rem;
+        }
+
+        /* 音乐控制按钮 */
+        #music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #fff;
+            opacity: 0.7;
+            cursor: pointer;
+            z-index: 999;
+            font-size: 1.2rem;
+        }
+
+        .music-switch-group {
+            position: fixed;
+            top: 20px;
+            right: 80px;
+            z-index: 999;
+        }
+
+        .music-switch {
+            margin-right: 10px;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 15px;
+            background: #fff;
+            opacity: 0.7;
+            cursor: pointer;
+            color: #ff4d94;
+        }
+
+        /* 动画：淡入 */
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 动画：爱心摇摆 */
+        @keyframes swing {
+            0% { transform: rotate(45deg) translateX(0); }
+            50% { transform: rotate(45deg) translateX(15px); }
+            100% { transform: rotate(45deg) translateX(0); }
+        }
+
+        /* 动画：爱心飘落 */
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(45deg);
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        /* 动画：鼠标跟随爱心淡出 */
+        @keyframes followFade {
+            0% { opacity: 0.8; transform: rotate(45deg) scale(1); }
+            100% { opacity: 0; transform: rotate(45deg) scale(0); }
+        }
+
+        /* 动画：惊喜文字淡出 */
+        @keyframes surpriseFade {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .birthday-title {
+                font-size: 2rem;
+            }
+            .blessing {
+                font-size: 1.2rem;
+                max-width: 90%;
+            }
+            .photo-box {
+                width: 250px;
+                height: 350px;
+            }
+            .footer {
+                font-size: 1rem;
+            }
+            #unlock-btn {
+                padding: 10px 25px;
+                font-size: 1rem;
+            }
+            #music-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+            .music-switch-group {
+                right: 70px;
+            }
+            .music-switch {
+                padding: 4px 8px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 访问密码验证弹窗 -->
+    <div id="password-modal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: linear-gradient(120deg, #ff9dcf, #b993d6); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999;">
+        <h2 style="color: #fff; margin-bottom: 2rem; font-size: 1.8rem;">请输入由zy大大设置的访问密码喔~</h2>
+        <input type="password" id="password-input" style="padding: 12px 20px; border: none; border-radius: 30px; width: 80%; max-width: 300px; font-size: 1.2rem; margin-bottom: 1rem;">
+        <button id="password-btn" style="padding: 10px 30px; border: none; border-radius: 30px; background: #fff; color: #ff4d94; font-size: 1.1rem; cursor: pointer;">确认</button>
+    </div>
+
+    <!-- 背景音乐相关 -->
+    <audio id="bg-music" loop autoplay></audio>
+    <button id="music-btn">🔇</button>
+    <div class="music-switch-group">
+        <button class="music-switch" data-src="musics/郭顶-水星记.mp3">歌单1</button>
+<!--        <button class="music-switch" data-src="music2.mp3">歌单2</button>-->
+    </div>
+
+    <script>
+        // 页面加载时立即设置音乐源并播放
+        document.addEventListener('DOMContentLoaded', function() {
+            const music = document.getElementById('bg-music');
+            const firstMusicBtn = document.querySelector('.music-switch');
+            if (firstMusicBtn && firstMusicBtn.getAttribute('data-src')) {
+                music.src = firstMusicBtn.getAttribute('data-src');
+                music.play().catch(error => {
+                    console.log('自动播放被阻止，需要用户交互:', error);
+                    // 如果自动播放被阻止，显示提示信息
+                    document.getElementById('music-btn').innerHTML = "🎵";
+                });
+            }
+        });
+    </script>
+
+    <!-- 页面核心内容 -->
+    <h1 class="birthday-title">祝我的诗雨宝贝生日快乐！🎂</h1>
+    <div id="countdown" class="countdown"></div>
+    <div class="blessing"></div>
+    <div class="photo-box">
+        <div id="photo-slider">
+            <div class="slide-item">
+                <img src="pictures/1.jpg" alt="我们的合照1">
+                <div class="photo-caption">第一次约会的时候 📸</div>
+            </div>
+            <div class="slide-item">
+                <img src="pictures/2.jpg" alt="我们的合照2">
+                <div class="photo-caption">短发的时候，真的是帅的嘞 💕</div>
+            </div>
+            <div class="slide-item">
+                <img src="pictures/3.jpg" alt="我们的合照3">
+                <div class="photo-caption">抱鸭鸭 🌅</div>
+            </div>
+            <div class="slide-item">
+                <img src="pictures/4.jpg" alt="我们的合照4">
+                <div class="photo-caption">飒 😊</div>
+            </div>
+            <div class="slide-item">
+                <img src="pictures/5.jpg" alt="我们的合照5">
+                <div class="photo-caption">这个是可爱版，真的Q版 ❤️</div>
+            </div>
+        </div>
+    </div>
+    <button id="unlock-btn">点击解锁我们的独家回忆 📝</button>
+    <div id="memory-box">
+        <h3>我们的恋爱时光轴</h3>
+        <ul>
+            <li>✨ 2024.7.30 - 第一次见面，你笑起来超甜</li>
+            <li>✨ 2024.8.4 - 确定关系，从此身边多了一个你</li>
+            <li>✨ 2024.8.10 - 第一次牵手，心跳加速到不行</li>
+            <li>✨ 2024.11.13 - 我们的第一次旅行，留下了好多美照</li>
+            <li>✨ 2025.1.21 - 陪你过的第一个生日，往后岁岁年年都在</li>
+        </ul>
+    </div>
+    <div class="video-box">
+        <video src="videos/v1.mp4" controls muted loop>你的浏览器不支持视频播放</video>
+    </div>
+    <div class="footer">From: 最爱你的郑俨,还能是谁哈哈哈哈</div>
+
+    <script>
+        // ************************** 基础配置 **************************
+        const correctPassword = "20060121xsy"; // 访问密码（建议修改为她的生日）
+        const blessingText = "亲爱的诗雨，又陪你走过了一整年的时光。愿你往后的日子，平安喜乐，万事胜意。我会一直陪着你，岁岁年年❤️";
+        const birthdayDate = new Date(2026, 0, 21); // 女朋友生日（格式：年, 月-1, 日）
+
+        // ************************** 密码验证 **************************
+        const modal = document.getElementById('password-modal');
+        const passwordInput = document.getElementById('password-input');
+        const passwordBtn = document.getElementById('password-btn');
+        const music = document.getElementById('bg-music');
+
+        // 密码确认按钮点击事件
+        passwordBtn.addEventListener('click', function() {
+            if (passwordInput.value === correctPassword) {
+                modal.style.display = 'none';
+                // 验证通过后播放音乐
+                music.muted = false;
+                music.play();
+                // 初始化所有功能
+                initAllFunctions();
+            } else {
+                alert('密码错误哦～是不是郑俨没有好好告诉你，快去找他麻烦');
+                passwordInput.value = '';
+            }
+        });
+
+        // 回车确认密码
+        passwordInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                passwordBtn.click();
+            }
+        });
+
+        // ************************** 初始化所有功能 **************************
+        function initAllFunctions() {
+            typeWriter(); // 打字机效果
+            birthdayCountdown(); // 生日倒计时
+            createHeartLoop(); // 爱心飘落
+            photoSlider(); // 照片轮播
+            unlockMemory(); // 解锁回忆
+            musicSwitch(); // 背景音乐切换
+            mouseFollowHeart(); // 鼠标跟随爱心
+            clickSurprise(); // 点击触发惊喜
+        }
+
+        // ************************** 打字机效果 **************************
+        function typeWriter() {
+            const blessingElement = document.querySelector('.blessing');
+            let index = 0;
+
+            function writeChar() {
+                if (index < blessingText.length) {
+                    blessingElement.innerHTML += blessingText.charAt(index);
+                    index++;
+                    setTimeout(writeChar, 100);
+                }
+            }
+            writeChar();
+        }
+
+        // ************************** 生日倒计时 **************************
+        function birthdayCountdown() {
+            const countdownElement = document.getElementById('countdown');
+            const updateCountdown = () => {
+                const today = new Date();
+                const diffTime = birthdayDate - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                const diffHours = Math.ceil((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const diffMinutes = Math.ceil((diffTime % (1000 * 60 * 60)) / (1000 * 60));
+
+                if (diffTime > 0) {
+                    countdownElement.innerHTML = `距离你的生日还有：${diffDays}天 ${diffHours}小时 ${diffMinutes}分钟 ⏳`;
+                } else {
+                    countdownElement.innerHTML = `今天就是你的生日啦！🎊`;
+                }
+            };
+
+            // 初始化并每秒更新
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        // ************************** 爱心飘落特效 **************************
+        function createHeart() {
+            const heart = document.createElement('div');
+            // 爱心样式
+            heart.style.position = 'absolute';
+            heart.style.width = Math.random() * 12 + 8 + 'px';
+            heart.style.height = Math.random() * 12 + 8 + 'px';
+            heart.style.background = Math.random() > 0.5 ? '#ff4d94' : '#ffd1dc';
+            heart.style.transform = 'rotate(45deg)';
+            heart.style.opacity = Math.random() * 0.8 + 0.2;
+            heart.style.zIndex = '0';
+            // 初始位置
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-20px';
+            // 动画效果
+            heart.style.animation = `fall ${Math.random() * 12 + 8}s linear infinite, swing ${Math.random() * 5 + 3}s ease-in-out infinite`;
+            heart.style.animationDelay = Math.random() * 10 + 's';
+
+            document.body.appendChild(heart);
+
+            // 移除过期爱心
+            setTimeout(() => {
+                heart.remove();
+            }, 20000);
+        }
+
+        // 循环创建爱心
+        function createHeartLoop() {
+            setInterval(createHeart, 300);
+        }
+
+        // ************************** 照片拖拽滑动轮播 **************************
+        function photoSlider() {
+            const slider = document.getElementById('photo-slider');
+            const photoCount = slider.children.length;
+            let currentIndex = 0;
+            let isDragging = false;
+            let startX = 0;
+            let currentTranslate = 0;
+            let prevTranslate = 0;
+            let animationID = 0;
+
+            // 取消自动轮播
+            // setInterval(nextPhoto, 3000);
+
+            // 触摸/鼠标事件监听
+            slider.addEventListener('mousedown', dragStart);
+            slider.addEventListener('touchstart', dragStart);
+            slider.addEventListener('mousemove', drag);
+            slider.addEventListener('touchmove', drag);
+            slider.addEventListener('mouseup', dragEnd);
+            slider.addEventListener('mouseleave', dragEnd);
+            slider.addEventListener('touchend', dragEnd);
+
+            // 防止图片被拖动（默认行为）
+            slider.querySelectorAll('img').forEach(img => {
+                img.addEventListener('dragstart', (e) => e.preventDefault());
+            });
+
+            function dragStart(e) {
+                if (e.type === 'touchstart') {
+                    startX = e.touches[0].clientX;
+                } else {
+                    startX = e.clientX;
+                }
+
+                isDragging = true;
+                animationID = requestAnimationFrame(animation);
+                slider.style.cursor = 'grabbing';
+                slider.style.transition = 'none';
+            }
+
+            function drag(e) {
+                if (!isDragging) return;
+
+                let currentX = 0;
+                if (e.type === 'touchmove') {
+                    currentX = e.touches[0].clientX;
+                } else {
+                    currentX = e.clientX;
+                }
+
+                const movedX = currentX - startX;
+                currentTranslate = prevTranslate + movedX;
+
+                // 边界检查
+                const maxTranslate = 0;
+                const minTranslate = -(photoCount - 1) * slider.offsetWidth;
+
+                if (currentTranslate > maxTranslate) {
+                    currentTranslate = maxTranslate;
+                } else if (currentTranslate < minTranslate) {
+                    currentTranslate = minTranslate;
+                }
+
+                setSliderPosition();
+            }
+
+            function dragEnd() {
+                if (!isDragging) return;
+
+                isDragging = false;
+                cancelAnimationFrame(animationID);
+                slider.style.cursor = 'grab';
+                slider.style.transition = 'transform 0.3s ease-out';
+
+                const movedBy = currentTranslate - prevTranslate;
+
+                // 如果拖动距离超过图片宽度的1/3，切换到下一张
+                if (Math.abs(movedBy) > slider.offsetWidth / 3) {
+                    if (movedBy < 0 && currentIndex < photoCount - 1) {
+                        currentIndex++;
+                    } else if (movedBy > 0 && currentIndex > 0) {
+                        currentIndex--;
+                    }
+                }
+
+                // 根据当前索引设置位置
+                currentTranslate = -currentIndex * slider.offsetWidth;
+                setSliderPosition();
+                prevTranslate = currentTranslate;
+            }
+
+            function setSliderPosition() {
+                slider.style.transform = `translateX(${currentTranslate}px)`;
+            }
+
+            function animation() {
+                setSliderPosition();
+                if (isDragging) {
+                    requestAnimationFrame(animation);
+                }
+            }
+
+            // 初始化样式
+            slider.style.cursor = 'grab';
+        }
+
+        // ************************** 解锁回忆与视频 **************************
+        function unlockMemory() {
+            const unlockBtn = document.getElementById('unlock-btn');
+            const memoryBox = document.getElementById('memory-box');
+            const videoBox = document.querySelector('.video-box');
+
+            unlockBtn.addEventListener('click', function() {
+                if (memoryBox.style.display === 'none') {
+                    memoryBox.style.display = 'block';
+                    this.innerHTML = '收起回忆 ❤️';
+                    // 淡入动画
+                    memoryBox.style.animation = 'fadeIn 1s ease-in-out';
+
+                    // 直接显示情侣游戏
+                    setTimeout(() => {
+                        showLoveGame();
+                    }, 1000);
+                } else {
+                    memoryBox.style.display = 'none';
+                    this.innerHTML = '点击解锁我们的独家回忆 📝';
+                }
+            });
+        }
+
+        // ************************** 背景音乐切换 **************************
+        function musicSwitch() {
+            const musicBtns = document.querySelectorAll('.music-switch');
+            const musicBtn = document.getElementById('music-btn');
+
+            // 音乐播放/静音切换
+            musicBtn.addEventListener('click', function() {
+                if (music.muted) {
+                    music.muted = false;
+                    this.innerHTML = "🔇";
+                } else {
+                    music.muted = true;
+                    this.innerHTML = "🎵";
+                }
+            });
+
+            // 歌单切换
+            musicBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const src = this.getAttribute('data-src');
+                    music.src = src;
+                    music.play();
+                    music.muted = false;
+                    musicBtn.innerHTML = "🔇";
+                });
+            });
+        }
+
+        // ************************** 鼠标跟随爱心特效 **************************
+        function mouseFollowHeart() {
+            document.addEventListener('mousemove', function(e) {
+                const followHeart = document.createElement('div');
+                followHeart.style.position = 'absolute';
+                followHeart.style.width = '10px';
+                followHeart.style.height = '10px';
+                followHeart.style.background = '#ff4d94';
+                followHeart.style.transform = 'rotate(45deg)';
+                followHeart.style.opacity = '0.8';
+                followHeart.style.zIndex = '0';
+                followHeart.style.left = (e.clientX - 5) + 'px';
+                followHeart.style.top = (e.clientY - 5) + 'px';
+                followHeart.style.animation = 'followFade 1s ease-out';
+                followHeart.style.pointerEvents = 'none';
+
+                document.body.appendChild(followHeart);
+
+                setTimeout(() => {
+                    followHeart.remove();
+                }, 1000);
+            });
+        }
+
+        // ************************** 点击触发惊喜（增强版） **************************
+        function clickSurprise() {
+            let clickCount = 0;
+            const surpriseMessages = [
+                "我超爱你！😘",
+                "你是我的唯一！❤️",
+                "每天都要开心哦！🌟",
+                "想你想到不行～💕",
+                "宝贝最可爱了！🥰",
+                "陪你到永远！🌹",
+                "你笑起来真好看！😊",
+                "我的全世界！🌎",
+                "向诗雨蠢蠢的 🎈"
+            ];
+
+            const surpriseEmojis = ["💖", "🎉", "✨", "🎁", "🎈", "🌸", "🥳", "💫"];
+
+            document.body.addEventListener('click', function(e) {
+                if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'IMG' && e.target.tagName !== 'VIDEO' && e.target.tagName !== 'INPUT') {
+                    clickCount++;
+
+                    // 根据点击次数选择不同的效果
+                    if (clickCount % 5 === 0) {
+                        // 每5次显示emoji雨
+                        createEmojiRain(e);
+                    } else {
+                        // 普通点击显示随机消息
+                        createRandomSurprise(e, clickCount);
+                    }
+                }
+            });
+
+            function createRandomSurprise(event, count) {
+                const randomIndex = Math.floor(Math.random() * surpriseMessages.length);
+                const message = surpriseMessages[randomIndex];
+
+                const surprise = document.createElement('div');
+                surprise.style.position = 'absolute';
+                surprise.style.left = event.clientX + 'px';
+                surprise.style.top = event.clientY + 'px';
+                surprise.style.color = getRandomColor();
+                surprise.style.fontSize = (16 + count % 5) + 'px'; // 字体大小随点击次数变化
+                surprise.style.fontWeight = 'bold';
+                surprise.style.textShadow = '0 2px 8px rgba(0,0,0,0.4)';
+                surprise.style.animation = `surpriseFade ${1 + count % 3}s ease-out`; // 动画时间变化
+                surprise.style.pointerEvents = 'none';
+                surprise.style.zIndex = '9999';
+                surprise.style.whiteSpace = 'nowrap';
+                surprise.innerHTML = message;
+
+                // 随机偏移
+                const offsetX = (Math.random() - 0.5) * 50;
+                const offsetY = (Math.random() - 0.5) * 50;
+                surprise.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+
+                document.body.appendChild(surprise);
+
+                setTimeout(() => {
+                    surprise.remove();
+                }, 2000);
+            }
+
+            function createEmojiRain(event) {
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => {
+                        const emoji = document.createElement('div');
+                        const randomEmoji = surpriseEmojis[Math.floor(Math.random() * surpriseEmojis.length)];
+
+                        emoji.innerHTML = randomEmoji;
+                        emoji.style.position = 'absolute';
+                        emoji.style.left = (event.clientX + (Math.random() - 0.5) * 200) + 'px';
+                        emoji.style.top = (event.clientY - 50) + 'px';
+                        emoji.style.fontSize = (20 + Math.random() * 20) + 'px';
+                        emoji.style.animation = `emojiRain ${1 + Math.random() * 2}s ease-out forwards`;
+                        emoji.style.pointerEvents = 'none';
+                        emoji.style.zIndex = '9999';
+
+                        document.body.appendChild(emoji);
+
+                        setTimeout(() => {
+                            emoji.remove();
+                        }, 3000);
+                    }, i * 100);
+                }
+            }
+
+            function createSpecialEffect(event, count) {
+                // 创建心形爆炸效果
+                for (let i = 0; i < 20; i++) {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'absolute';
+                    heart.style.left = event.clientX + 'px';
+                    heart.style.top = event.clientY + 'px';
+                    heart.style.fontSize = '24px';
+                    heart.style.animation = `heartExplode ${1.5}s ease-out forwards`;
+                    heart.style.zIndex = '9999';
+                    heart.style.pointerEvents = 'none';
+
+                    // 设置不同的运动轨迹
+                    const angle = (i / 20) * Math.PI * 2;
+                    const distance = 100 + Math.random() * 50;
+                    heart.style.setProperty('--angle', angle + 'rad');
+                    heart.style.setProperty('--distance', distance + 'px');
+
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 1500);
+                }
+            }
+
+            function getRandomColor() {
+                const colors = ['#ff4d94', '#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#eb4d4b', '#6c5ce7'];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+        }
+
+        // 添加新的动画样式
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes emojiRain {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(200px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes heartExplode {
+                0% {
+                    transform: translate(0, 0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(
+                        calc(cos(var(--angle)) * var(--distance)),
+                        calc(sin(var(--angle)) * var(--distance))
+                    ) scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ************************** 情侣游戏功能 **************************
+
+        // 创建游戏容器
+        function createGameContainer() {
+            const gameContainer = document.createElement('div');
+            gameContainer.id = 'love-game';
+            gameContainer.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(255, 255, 255, 0.95);
+                padding: 30px;
+                border-radius: 20px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+                z-index: 1000;
+                display: none;
+                min-width: 300px;
+                text-align: center;
+            `;
+
+            gameContainer.innerHTML = `
+                <h3 style="color: #ff4d94; margin-bottom: 20px;">🎮 我们的爱情小测验</h3>
+                <div id="game-question" style="font-size: 18px; margin-bottom: 20px; color: #333;"></div>
+                <div id="game-options" style="display: grid; gap: 10px;"></div>
+                <div id="game-result" style="margin-top: 20px; font-weight: bold; display: none;"></div>
+                <button id="next-question" style="margin-top: 20px; padding: 10px 20px;
+                       background: #ff4d94; color: white; border: none; border-radius: 20px;
+                       display: none;">下一题 ❤️</button>
+                <button id="close-game" style="margin-top: 10px; padding: 8px 16px;
+                       background: #ccc; color: #333; border: none; border-radius: 15px;">关闭</button>
+            `;
+
+            document.body.appendChild(gameContainer);
+        }
+
+        // 显示情侣游戏
+        function showLoveGame() {
+            // 确保游戏容器存在
+            if (!document.getElementById('love-game')) {
+                createGameContainer();
+            }
+
+            document.getElementById('love-game').style.display = 'block';
+            startLoveQuiz();
+        }
+
+        // 情侣问答游戏
+        function startLoveQuiz() {
+            const questions = [
+                {
+                    question: "我们第一次见面是哪一天？",
+                    options: ["2024年7月30日", "2024年8月4日", "2024年7月15日", "2024年8月1日"],
+                    correct: 0,
+                    feedback: "没错！那天我们俩都快"私奔"了 ❤️"
+                },
+                {
+                    question: "我们第一次牵手是在哪里？",
+                    options: ["电影院", "公园散步", "餐厅约会", "学科目二的路上"],
+                    correct: 3,
+                    feedback: "记得呢！当时好紧张好紧张! 💕"
+                },
+                {
+                    question: "我最喜欢你叫我什么？",
+                    options: ["宝贝", "宝宝", "亲爱的", "俨宝贝"],
+                    correct: 1,
+                    feedback: "对啦！这个称呼最甜蜜了,其实我其他的都喜欢随便选啦,错对无关紧要,就像你怎么样我都喜欢一样 😘"
+                },
+                {
+                    question: "我们第一次约会去了哪里？",
+                    options: ["上海", "杭州", "北京", "荆州"],
+                    correct: 3,
+                    feedback: "是荆州呢！留下了好多美照哈哈哈哈，某种意义上的约会是吧 📸"
+                }
+            ];
+
+            let currentQuestion = 0;
+            let score = 0;
+
+            function showQuestion() {
+                const questionElem = document.getElementById('game-question');
+                const optionsElem = document.getElementById('game-options');
+                const resultElem = document.getElementById('game-result');
+                const nextBtn = document.getElementById('next-question');
+
+                resultElem.style.display = 'none';
+                nextBtn.style.display = 'none';
+
+                if (currentQuestion >= questions.length) {
+                    // 游戏结束
+                    questionElem.innerHTML = "?? 测验完成！";
+                    optionsElem.innerHTML = "";
+                    resultElem.innerHTML = `你的得分：${score}/${questions.length}<br>${getFinalFeedback(score, questions.length)}`;
+                    resultElem.style.display = 'block';
+                    resultElem.style.color = score === questions.length ? '#ff4d94' : '#666';
+                    return;
+                }
+
+                const q = questions[currentQuestion];
+                questionElem.innerHTML = q.question;
+
+                optionsElem.innerHTML = '';
+                q.options.forEach((option, index) => {
+                    const button = document.createElement('button');
+                    button.innerHTML = option;
+                    button.style.cssText = 'padding: 12px; background: #f8f8f8; border: 2px solid #ddd; border-radius: 10px; cursor: pointer;';
+                    button.onclick = () => checkAnswer(index, q.correct);
+                    optionsElem.appendChild(button);
+                });
+            }
+
+            function checkAnswer(selected, correct) {
+                const options = document.querySelectorAll('#game-options button');
+                const resultElem = document.getElementById('game-result');
+                const nextBtn = document.getElementById('next-question');
+
+                options.forEach((btn, index) => {
+                    btn.disabled = true;
+                    if (index === correct) {
+                        btn.style.background = '#d4edda';
+                        btn.style.borderColor = '#28a745';
+                    } else if (index === selected && index !== correct) {
+                        btn.style.background = '#f8d7da';
+                        btn.style.borderColor = '#dc3545';
+                    }
+                });
+
+                if (selected === correct) {
+                    score++;
+                    resultElem.innerHTML = "✅ 答对啦！" + questions[currentQuestion].feedback;
+                    resultElem.style.color = '#28a745';
+                } else {
+                    resultElem.innerHTML = "❌ 不对哦～再想想看";
+                    resultElem.style.color = '#dc3545';
+                }
+
+                resultElem.style.display = 'block';
+                nextBtn.style.display = 'block';
+            }
+
+            document.getElementById('next-question').onclick = function() {
+                currentQuestion++;
+                showQuestion();
+            };
+
+            // 关闭游戏按钮
+            document.getElementById('close-game').onclick = function() {
+                document.getElementById('love-game').style.display = 'none';
+            };
+
+            showQuestion();
+        }
+
+        function getFinalFeedback(score, total) {
+            if (score === total) {
+                return "太棒了！你真是最了解我的人！💯";
+            } else if (score >= total * 0.7) {
+                return "很不错呢！我们还有很多要一起创造的回忆～ 🌟";
+            } else {
+                return "要多多了解我哦～以后的日子请多指教！❤️";
+            }
+        }
+
+        // 在初始化时创建游戏容器
+        createGameContainer();
+    </script>
+</body>
+</html>
